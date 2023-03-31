@@ -2,38 +2,16 @@
  * @Author       : tangbo 852425209@qq.com
  * @Date         : 2023-03-21 15:48:44
  * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-03-21 16:48:03
+ * @LastEditTime : 2023-03-21 17:54:43
  * @FilePath     : \react-ts\src\App.tsx
  * @Description  :
  */
 import { useState } from "react"
-import reactLogo from "./assets/react.svg"
-import viteLogo from "/vite.svg"
+
 import "./App.css"
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <div className="App">
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://reactjs.org" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount(count => count + 1)}>count is {count}</button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
-    </div>
-  )
+  return <div className="App">1111</div>
 }
 
 export default App
