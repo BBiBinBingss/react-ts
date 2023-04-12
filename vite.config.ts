@@ -1,3 +1,12 @@
+/*
+ * @Author       : tangbo 852425209@qq.com
+ * @Date         : 2023-03-21 15:48:44
+ * @LastEditors  : tangbo 852425209@qq.com
+ * @LastEditTime : 2023-04-12 14:14:54
+ * @FilePath     : \react-ts\vite.config.ts
+ * @Description  :
+ */
+
 import { UserConfig, ConfigEnv } from "vite"
 import { createVitePlugins } from "./config/vite/plugins"
 import { resolve } from "path"
@@ -59,6 +68,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
       },
       // Turning off brotliSize display can slightly reduce packaging time
       brotliSize: false,
+      reportCompressedSize: false,
       chunkSizeWarningLimit: 2000
     }
   }

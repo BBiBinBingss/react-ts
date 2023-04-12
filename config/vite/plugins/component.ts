@@ -2,7 +2,7 @@
  * @Author       : tangbo 852425209@qq.com
  * @Date         : 2023-03-21 17:56:32
  * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-03-21 17:58:21
+ * @LastEditTime : 2023-04-12 15:28:11
  * @FilePath     : \react-ts\config\vite\plugins\component.ts
  * @Description  :
  */
@@ -11,9 +11,11 @@
  * @description 按需加载，自动引入组件
  */
 import Components from "unplugin-vue-components/vite"
+import { AntDesignVueResolver } from "unplugin-vue-components/resolvers"
+
 export const AutoRegistryComponents = () => {
   return Components({
-    // dirs: ['src/components'],
+    dirs: ["src/components"],
     extensions: ["tsx", "md"],
     deep: true,
     dts: "types/components.d.ts",
