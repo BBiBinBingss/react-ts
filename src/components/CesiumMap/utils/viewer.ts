@@ -1,5 +1,3 @@
-import * as Cesium from "cesium"
-
 // viewer 模块关闭
 export const viewer = {
   baseLayerPicker: false,

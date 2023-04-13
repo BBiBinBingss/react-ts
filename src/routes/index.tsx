@@ -45,7 +45,6 @@ export const rootRouter: RouteObject[] = [
 
 const Router = () => {
   const routes = useRoutes(rootRouter as any)
-  console.log(routes, "路由")
   return routes
 }
 
