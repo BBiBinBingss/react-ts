@@ -12,3 +12,7 @@ export const COMPRESSION = true
 
 // 删除 console
 export const VITE_DROP_CONSOLE = true
+
+// serve
+export const API_BASE_URL = "/api"
+export const API_TARGET_URL = "http://192.168.2.15/api/sdne"

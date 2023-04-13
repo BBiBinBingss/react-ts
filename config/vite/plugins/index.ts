@@ -15,6 +15,7 @@ import { ConfigProgressPlugin } from "./progress"
 import { createTitlePlugin } from "./plugintitle"
 import { AutoRegistryComponents } from "./component"
 import { AutoImportDeps } from "./autoImport"
+import { vitePluginImpDos } from "./vitePluginImp"
 
 export function createVitePlugins(isBuild: boolean, mode: string) {
   const vitePlugins: (Plugin | Plugin[])[] = [
@@ -30,7 +31,9 @@ export function createVitePlugins(isBuild: boolean, mode: string) {
     // 构建时显示进度条
     ConfigProgressPlugin(),
     // 页面title
-    createTitlePlugin(mode)
+    createTitlePlugin(mode),
+    // antd 按需加载
+    vitePluginImpDos()
   ]
 
   return vitePlugins
