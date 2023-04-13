@@ -18,7 +18,7 @@ export const asyncRoute: RouteObject[] = [
     },
     children: [
       {
-        path: "/page",
+        path: "/",
         element: lazyLoad(React.lazy(() => import("/@/pages/page"))),
         meta: {
           requiresAuth: true,
@@ -31,16 +31,16 @@ export const asyncRoute: RouteObject[] = [
 ]
 
 export const rootRouter: RouteObject[] = [
-  ...asyncRoute,
-  {
-    path: "/",
-    element: lazyLoad(React.lazy(() => import("/@/pages/test"))),
-    meta: {
-      requiresAuth: false,
-      title: "登录",
-      key: "login"
-    }
-  }
+  ...asyncRoute
+  // {
+  //   path: "/",
+  //   element: lazyLoad(React.lazy(() => import("/@/pages/test"))),
+  //   meta: {
+  //     requiresAuth: false,
+  //     title: "登录",
+  //     key: "login"
+  //   }
+  // }
 ]
 
 const Router = () => {

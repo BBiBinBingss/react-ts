@@ -9,6 +9,7 @@ export {}
 
 declare module '@vue/runtime-core' {
   export interface GlobalComponents {
+    CesiumMap: typeof import('./../src/components/CesiumMap/index.tsx')['default']
     LazyLoad: typeof import('./../src/components/LazyLoad/index.tsx')['default']
   }
 }
