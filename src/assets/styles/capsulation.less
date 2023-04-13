@@ -1,0 +1,33 @@
+// 没有计算宽高
+.size(@width, @height) {
+  width: @width;
+  height: @height;
+}
+
+// relative
+.relative {
+  position: relative;
+}
+
+// absolute
+.absolute {
+  position: absolute;
+}
+
+// flex 布局
+.flex {
+  display: flex;
+  .relative();
+}
+
+// 字体
+.font(@size,@weight,@color,) {
+  font-size: @size;
+  font-weight: @weight;
+  color: @color;
+}
+
+// 小手
+.cursor {
+  cursor: pointer;
+}

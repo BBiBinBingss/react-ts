@@ -39,6 +39,15 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
     plugins: createVitePlugins(isBuild, mode),
     // 打包路径改为相对路由
     base: "./",
+    // css
+    css: {
+      preprocessorOptions: {
+        less: {
+          javascriptEnabled: true,
+          additionalData: `@import "./src/assets/styles/base.less";`
+        }
+      }
+    },
     // server
     server: {
       hmr: { overlay: false }, // 禁用或配置 HMR 连接 设置 server.hmr.overlay 为 false 可以禁用服务器错误遮罩层
