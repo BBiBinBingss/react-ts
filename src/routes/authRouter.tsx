@@ -1,3 +1,11 @@
+/*
+ * @Author       : tangbo 852425209@qq.com
+ * @Date         : 2023-04-13 10:43:52
+ * @LastEditors  : tangbo 852425209@qq.com
+ * @LastEditTime : 2023-05-08 14:03:31
+ * @FilePath     : \react-ts\src\routes\authRouter.tsx
+ * @Description  :
+ */
 import { useLocation, Navigate } from "react-router-dom"
 import { AxiosCanceler } from "/@/api/helper/axiosCancel"
 import { searchRoute } from "/@/utils"
@@ -10,7 +18,6 @@ const axiosCanceler = new AxiosCanceler()
  * */
 
 const AuthRouter = (props: { children: JSX.Element }) => {
-  console.log(props.children)
   const { pathname } = useLocation()
   const route = searchRoute(pathname, rootRouter)
   // * 在跳转路由之前，清除所有的请求

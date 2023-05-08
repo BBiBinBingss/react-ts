@@ -7,16 +7,9 @@
  * @Description  :
  */
 
-import { useState, useEffect } from "react"
 import { HashRouter } from "react-router-dom"
-// import { ConfigProvider } from "antd"
 import AuthRouter from "/@/routes/authRouter"
-import { connect } from "react-redux"
 import Router from "/@/routes"
-
-const geton = () => {
-  console.log("测试")
-}
 
 const App = () => {
   return (
