@@ -8,10 +8,21 @@
  */
 import React from "react"
 import ReactDOM from "react-dom/client"
+import { Provider } from "react-redux"
+import store, { persistor } from "/@/store"
+import { PersistGate } from "redux-persist/lib/integration/react"
+import { ConfigProvider } from "antd"
+import zhCN from "antd/locale/zh_CN"
 import App from "./App"
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  <Provider store={store}>
+    <PersistGate loading={null} persistor={persistor}>
+      <React.StrictMode>
+        <ConfigProvider locale={zhCN}>
+          <App />
+        </ConfigProvider>
+      </React.StrictMode>
+    </PersistGate>
+  </Provider>
 )

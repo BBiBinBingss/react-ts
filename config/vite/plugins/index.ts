@@ -16,7 +16,6 @@ import { createTitlePlugin } from "./plugintitle"
 import { AutoRegistryComponents } from "./component"
 import { AutoImportDeps } from "./autoImport"
 import { vitePluginImpDos } from "./vitePluginImp"
-import cesium from "vite-plugin-cesium"
 
 export function createVitePlugins(isBuild: boolean, mode: string) {
   const vitePlugins: (Plugin | Plugin[])[] = [
@@ -34,9 +33,7 @@ export function createVitePlugins(isBuild: boolean, mode: string) {
     // 页面title
     createTitlePlugin(mode),
     // antd 按需加载
-    vitePluginImpDos(),
-    // cesium
-    cesium()
+    vitePluginImpDos()
   ]
 
   return vitePlugins

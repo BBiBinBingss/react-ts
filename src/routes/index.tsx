@@ -2,14 +2,12 @@
  * @Author       : tangbo 852425209@qq.com
  * @Date         : 2023-04-12 15:38:26
  * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-05-08 14:42:06
+ * @LastEditTime : 2023-06-07 14:56:12
  * @FilePath     : \react-ts\src\routes\index.tsx
  * @Description  :
  */
-import React from "react"
-import { useRoutes } from "react-router-dom"
 import { RouteObject } from "./interface"
-import lazyLoad from "/@/components/LazyLoad"
+import lazyLoad from "/@/hooks/useLazyLoad"
 
 export const asyncRoute: RouteObject[] = [
   {
@@ -19,11 +17,10 @@ export const asyncRoute: RouteObject[] = [
     children: [
       {
         path: "/",
-        element: lazyLoad(React.lazy(() => import("/@/pages/index"))),
+        element: lazyLoad(lazy(() => import("/@/pages/index"))),
         meta: {
           requiresAuth: true,
-          title: "首页",
-          key: "page"
+          title: "首页"
         }
       }
     ]
@@ -35,33 +32,20 @@ export const asyncRoute: RouteObject[] = [
     children: [
       {
         path: "/login",
-        element: lazyLoad(React.lazy(() => import("/@/pages/login"))),
+        element: lazyLoad(lazy(() => import("/@/pages/login"))),
         meta: {
           requiresAuth: true,
-          title: "登录",
-          key: "page"
+          title: "登录"
         }
       }
     ]
   }
 ]
 
-export const rootRouter: RouteObject[] = [
-  ...asyncRoute
-  // {
-  //   path: "/",
-  //   element: lazyLoad(React.lazy(() => import("/@/pages/test"))),
-  //   meta: {
-  //     requiresAuth: false,
-  //     title: "登录",
-  //     key: "login"
-  //   }
-  // }
-]
+export const rootRouter: RouteObject[] = [...asyncRoute]
 
 const Router = () => {
   const routes = useRoutes(rootRouter as any)
-  console.log(routes, "routes")
   return routes
 }
 

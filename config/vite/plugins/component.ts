@@ -11,7 +11,7 @@
  * @description 按需加载，自动引入组件
  */
 import Components from "unplugin-vue-components/vite"
-import { AntDesignVueResolver } from "unplugin-vue-components/resolvers"
+// import { AntDesignVueResolver } from "unplugin-vue-components/resolvers"
 
 export const AutoRegistryComponents = () => {
   return Components({
@@ -24,6 +24,6 @@ export const AutoRegistryComponents = () => {
     directives: true,
     include: [/\.tsx$/, /\.tsx\?tsx/, /\.md$/],
     exclude: [/[\\/]node_modules[\\/]/, /[\\/]\.git[\\/]/, /[\\/]\.nuxt[\\/]/],
-    resolvers: [AntDesignVueResolver()]
+    resolvers: []
   })
 }
