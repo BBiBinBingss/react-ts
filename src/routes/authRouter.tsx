@@ -2,7 +2,7 @@
  * @Author       : tangbo 852425209@qq.com
  * @Date         : 2023-04-13 10:43:52
  * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-06-07 14:58:29
+ * @LastEditTime : 2023-06-08 10:32:47
  * @FilePath     : \react-ts\src\routes\authRouter.tsx
  * @Description  :
  */
@@ -19,6 +19,7 @@ const axiosCanceler = new AxiosCanceler()
 const AuthRouter = (props: { children: JSX.Element }) => {
   const { pathname } = useLocation()
   const route = searchRoute(pathname, rootRouter)
+  console.log(route, "路由")
   // * 在跳转路由之前，清除所有的请求
   axiosCanceler.removeAllPending()
   // * 判断当前路由是否需要访问权限(不需要权限直接放行)
