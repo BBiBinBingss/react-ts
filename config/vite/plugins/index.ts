@@ -1,14 +1,14 @@
 /*
  * @Author       : tangbo 852425209@qq.com
  * @Date         : 2023-03-21 17:28:00
- * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-04-12 14:24:14
- * @FilePath     : \react-ts\config\vite\plugins\index.ts
+ * @LastEditors: bbibinbings
+ * @LastEditTime: 2025-05-15 17:32:34
+ * @FilePath: /react-ts/config/vite/plugins/index.ts
  * @Description  :
  */
 import type { Plugin } from "vite"
-// import react from "@vitejs/plugin-react"
-import refreshReactPlugin from "@vitejs/plugin-react-refresh"
+import react from "@vitejs/plugin-react"
+// import refreshReactPlugin from "@vitejs/plugin-react-refresh"
 import { ConfigCompressPlugin } from "./compress"
 import { ConfigRestartPlugin } from "./restart"
 import { ConfigProgressPlugin } from "./progress"
@@ -19,20 +19,28 @@ import { vitePluginImpDos } from "./vitePluginImp"
 
 export function createVitePlugins(isBuild: boolean, mode: string) {
   const vitePlugins: (Plugin | Plugin[])[] = [
-    // react 支持
-    refreshReactPlugin(),
-    // 自动按需引入组件
+    // react 热更新支持
+    react(),
+
+    // 自动按需引入组件（基于components目录）
     AutoRegistryComponents(),
+
+    // 自动导入API（基于项目依赖）
     AutoImportDeps(),
-    // 开启.gz压缩  rollup-plugin-gzip
+
+    // Gzip压缩配置（生产环境生效）
     ConfigCompressPlugin(),
-    // 监听配置文件改动重启
+
+    // 配置文件修改自动重启（开发环境）
     ConfigRestartPlugin(),
-    // 构建时显示进度条
+
+    // 构建进度条显示
     ConfigProgressPlugin(),
-    // 页面title
+
+    // 动态页面标题配置（根据环境变量）
     createTitlePlugin(mode),
-    // antd 按需加载
+
+    // antd组件库按需加载（vite-plugin-imp实现）
     vitePluginImpDos()
   ]
 

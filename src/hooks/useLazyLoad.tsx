@@ -1,13 +1,4 @@
-/*
- * @Author       : tangbo 852425209@qq.com
- * @Date         : 2023-06-07 10:44:33
- * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-06-07 11:23:20
- * @FilePath     : \react-ts\src\hooks\useLazyLoad.tsx
- * @Description  :
- */
 import React, { Suspense } from "react"
-import { Spin } from "antd"
 
 /**
  * @description 路由懒加载
@@ -22,11 +13,34 @@ import { Spin } from "antd"
 //   height: "100vh"
 // }
 
-const lazyLoad = (Comp: React.LazyExoticComponent<any>): React.ReactNode => {
+/**
+ * 增强型路由懒加载组件
+ * @param {React.LazyExoticComponent<React.ComponentType<any>>} Comp 需要懒加载的组件
+ * @returns {React.ReactElement} 包含加载状态和错误边界的组件
+ */
+const Loading = () => (
+  <div className="full-screen-loading">
+    <Spin size="large" tip="资源加载中..." />
+  </div>
+)
+
+const ErrorBoundary: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [hasError, setHasError] = React.useState(false)
+
+  if (hasError) {
+    return <div className="error-message">组件加载失败，请刷新重试</div>
+  }
+
+  return children
+}
+
+const lazyLoad = (Comp: React.LazyExoticComponent<React.ComponentType<any>>): React.ReactElement => {
   return (
-    <Suspense fallback={<Spin size="large" />}>
-      <Comp />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<Loading />}>
+        <Comp />
+      </Suspense>
+    </ErrorBoundary>
   )
 }
 

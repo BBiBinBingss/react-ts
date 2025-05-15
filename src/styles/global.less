@@ -1,0 +1,26 @@
+// 基础布局样式
+html, body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; // 防止默认滚动条
+  
+  // 根容器适配
+  #root {
+    width: 100%;
+    height: 100%;
+    
+    // Ant Design 布局适配
+    .ant-layout {
+      min-height: 100%;
+    }
+  }
+}
+
+// 全屏容器通用类
+.full-screen-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}

@@ -1,51 +1,30 @@
 /*
- * @Author       : tangbo 852425209@qq.com
- * @Date         : 2023-04-12 15:38:26
- * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-06-07 14:56:12
- * @FilePath     : \react-ts\src\routes\index.tsx
- * @Description  :
+ * @Author: bbibinbings
+ * @Date: 2025-05-15 14:03:18
+ * @LastEditors: bbibinbings
+ * @LastEditTime: 2025-05-15 14:49:39
+ * @FilePath: /react-ts/src/routes/index.tsx
+ * @Description:
  */
 import { RouteObject } from "./interface"
-import lazyLoad from "/@/hooks/useLazyLoad"
+import { whitelistRoutes } from "./whitelist"
+import { asyncRoutes } from "./asyncRoutes"
+import { errorRoutes } from "./errorRoutes"
 
-export const asyncRoute: RouteObject[] = [
-  {
-    meta: {
-      title: "首页"
-    },
-    children: [
-      {
-        path: "/",
-        element: lazyLoad(lazy(() => import("/@/pages/index"))),
-        meta: {
-          requiresAuth: true,
-          title: "首页"
-        }
-      }
-    ]
-  },
-  {
-    meta: {
-      title: "登录"
-    },
-    children: [
-      {
-        path: "/login",
-        element: lazyLoad(lazy(() => import("/@/pages/login"))),
-        meta: {
-          requiresAuth: true,
-          title: "登录"
-        }
-      }
-    ]
-  }
-]
+/**
+ * 路由聚合配置文件
+ * 功能：
+ * 1. 整合白名单路由、异步路由、错误路由
+ * 2. 导出路由组件供React Router使用
+ */
+export const rootRouter: RouteObject[] = [...whitelistRoutes, ...asyncRoutes, ...errorRoutes]
 
-export const rootRouter: RouteObject[] = [...asyncRoute]
-
+/**
+ * 路由组件入口
+ * @description 使用useRoutes hook创建路由实例
+ */
 const Router = () => {
-  const routes = useRoutes(rootRouter as any)
+  const routes = useRoutes(rootRouter as unknown as import("react-router-dom").RouteObject[])
   return routes
 }
 
