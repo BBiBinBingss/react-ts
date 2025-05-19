@@ -116,3 +116,27 @@ export function isNullAndUnDef(val: unknown): val is null | undefined {
 export function isNullOrUnDef(val: unknown): val is null | undefined {
   return isUnDef(val) || isNull(val)
 }
+
+// 导出所有工具函数，便于统一引入
+export const isUtils = {
+  is,
+  isFunction,
+  isDef,
+  isUnDef,
+  isObject,
+  isDate,
+  isNumber,
+  isAsyncFunction,
+  isPromise,
+  isString,
+  isBoolean,
+  isArray,
+  isClient,
+  isWindow,
+  isElement,
+  isServer,
+  isImageDom,
+  isNull,
+  isNullAndUnDef,
+  isNullOrUnDef
+}

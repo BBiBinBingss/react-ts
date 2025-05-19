@@ -39,3 +39,5 @@ export const showMessage = (status: number | string): string => {
   }
   return `${message}，请检查网络或联系管理员！`
 }
+
+// 可根据需要扩展更多状态码
