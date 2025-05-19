@@ -9,13 +9,16 @@
 
 import { HashRouter } from "react-router-dom"
 import AuthRouter from "/@/routes/authRouter"
+import BasicLayout from "/@/layout/BasicLayout"
 import Router from "/@/routes"
 
 const App = () => {
   return (
     <HashRouter>
       <AuthRouter>
-        <Router />
+        <BasicLayout>
+          <Router />
+        </BasicLayout>
       </AuthRouter>
     </HashRouter>
   )

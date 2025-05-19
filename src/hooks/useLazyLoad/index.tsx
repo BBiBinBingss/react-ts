@@ -2,7 +2,7 @@
  * @Author: bbibinbings
  * @Date: 2025-05-19 15:18:11
  * @LastEditors: bbibinbings
- * @LastEditTime: 2025-05-19 15:29:44
+ * @LastEditTime: 2025-05-19 15:36:59
  * @FilePath: /react-ts/src/hooks/useLazyLoad/index.tsx
  * @Description:
  */
@@ -51,4 +51,3 @@ const lazyLoad = (Comp: React.LazyExoticComponent<React.ComponentType<any>>): Re
 // lazyLoad函数：核心懒加载函数，接收一个懒加载组件，外层包裹错误边界和Suspense，Suspense的fallback属性指定加载时显示的Loading组件。
 
 export default lazyLoad
-// 导出lazyLoad函数，供路由等地方按需懒加载组件时使用。
