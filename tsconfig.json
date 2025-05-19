@@ -38,6 +38,6 @@
     "./auto-imports.d.ts",
     "config/**/*.ts"
   ],
-  "exclude": ["node_modules", "tests/server/**/*.ts", "dist", "**/*.js", "dist"],
+  "exclude": ["node_modules", "tests/server/**/*.ts", "dist", "**/*.js", "dist", "./.eslintrc-auto-import.json"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

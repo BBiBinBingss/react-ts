@@ -1,3 +1,11 @@
+/*
+ * @Author: bbibinbings
+ * @Date: 2025-05-15 14:44:40
+ * @LastEditors: bbibinbings
+ * @LastEditTime: 2025-05-19 15:18:55
+ * @FilePath: /react-ts/src/routes/asyncRoutes.ts
+ * @Description: 
+ */
 import { RouteObject } from "./interface"
 import lazyLoad from "/@/hooks/useLazyLoad"
 
