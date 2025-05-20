@@ -20,10 +20,10 @@ export const asyncRoutes: RouteObject[] = [
     path: "/",
     element: lazyLoad(lazy(() => import("/@/pages/index"))),
     meta: {
-      requiresAuth: true, // 开启权限验证
-      title: "应用首页",
-      keepAlive: true, // 启用页面缓存
-      icon: "HomeOutlined" // Ant Design图标
+      requiresAuth: true,
+      title: "应用首页",  // 确保每个路由都有title
+      keepAlive: true,
+      icon: "HomeOutlined"
     }
   }
 ]
