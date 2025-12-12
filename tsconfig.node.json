@@ -5,5 +5,5 @@
     "moduleResolution": "Node",
     "allowSyntheticDefaultImports": true
   },
-  "include": ["src/utils/*", "vite.config.ts"]
+  "include": ["src/utils/*", "vite.config.ts", "src/utils/request/status.ts", "src/utils/request/type.ts"]
 }

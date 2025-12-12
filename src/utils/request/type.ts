@@ -1,3 +1,5 @@
+import { AxiosRequestConfig } from "axios"
+
 /*
  * @Author: bbibinbings
  * @Date: 2025-05-15 13:41:08
@@ -16,18 +18,20 @@ export interface RequestOptions {
 }
 
 /**
- * @description 通用后端响应数据结构
- * @template T 响应数据类型
- * @property {number | string} code 响应状态码
- * @property {T} result 响应数据
- * @property {string} message 响应信息
- * @property {string | number} status 响应状态
+ * @description: 响应结构
  */
 export interface IResponse<T = any> {
-  code: number | string
-  result: T
+  code: number
   message: string
-  status: string | number
+  data: T
+}
+
+/**
+ * @description: 请求配置扩展
+ */
+export interface RequestConfig extends AxiosRequestConfig {
+  params?: Record<string, any>
+  data?: Record<string, any>
 }
 
 /**
