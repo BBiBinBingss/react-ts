@@ -2,7 +2,7 @@
  * @Author: bbibinbings
  * @Date: 2025-05-15 14:44:45
  * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 15:17:12
+ * @LastEditTime: 2025-12-12 15:56:37
  * @FilePath: /react-ts/src/routes/errorRoutes.ts
  * @Description: 错误处理路由配置，包含 404、403、500 等异常页面
  */
@@ -45,7 +45,7 @@ export const errorRoutes: RouteObject[] = [
     }
   },
   {
-    path: "*",
+    path: "/404",
     element: lazyLoad(lazy(() => import("/@/pages/ResultStatus"))),
     meta: {
       title: "404 未找到",
