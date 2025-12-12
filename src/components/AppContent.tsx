@@ -20,19 +20,11 @@ import { rootRouter } from "/@/routes"
 const AppContent = () => {
   const location = useLocation()
 
-  console.log(location, "----location-----")
-
   const route = findRouteByPath(location.pathname, rootRouter)
-
-  console.log(route, "-----route-----")
-
-  // 优先判断是否全屏（如 403/404/500）
-  if (route.meta?.fullScreen) {
-    return <Router />
-  }
 
   // 其次判断是否需要布局
   const isAuthRequired = route.meta?.requiresAuth !== false
+
   if (!isAuthRequired) {
     return <Router />
   }

@@ -2,7 +2,7 @@
  * @Author: bbibinbings
  * @Date: 2025-05-15 14:44:45
  * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 15:56:37
+ * @LastEditTime: 2025-12-12 16:14:45
  * @FilePath: /react-ts/src/routes/errorRoutes.ts
  * @Description: 错误处理路由配置，包含 404、403、500 等异常页面
  */
@@ -30,27 +30,27 @@ export const errorRoutes: RouteObject[] = [
     path: "/403",
     element: lazyLoad(lazy(() => import("/@/pages/ResultStatus"))),
     meta: {
+      requiresAuth: false,
       title: "403 禁止访问",
-      status: "403",
-      fullScreen: true
+      status: "403"
     }
   },
   {
     path: "/500",
     element: lazyLoad(lazy(() => import("/@/pages/ResultStatus"))),
     meta: {
+      requiresAuth: false,
       title: "500 服务器错误",
-      status: "500",
-      fullScreen: true
+      status: "500"
     }
   },
   {
     path: "/404",
     element: lazyLoad(lazy(() => import("/@/pages/ResultStatus"))),
     meta: {
+      requiresAuth: false,
       title: "404 未找到",
-      status: "404",
-      fullScreen: true
+      status: "404"
     }
   }
 ]
