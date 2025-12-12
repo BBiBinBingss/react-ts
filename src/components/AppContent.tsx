@@ -10,7 +10,7 @@ import React from "react"
 import { useLocation } from "react-router-dom"
 import BasicLayout from "/@/layout/BasicLayout"
 import Router from "/@/routes"
-import { searchRoute } from "/@/utils"
+import { findRouteByPath } from "/@/utils/routeHelper"
 import { rootRouter } from "/@/routes"
 
 /**
@@ -19,7 +19,7 @@ import { rootRouter } from "/@/routes"
  */
 const AppContent = () => {
   const location = useLocation()
-  const route = searchRoute(location.pathname, rootRouter)
+  const route = findRouteByPath(location.pathname, rootRouter)
   const isAuthRequired = route.meta?.requiresAuth !== false
 
   // 无需布局的路由（登录、注册等）直接渲染
