@@ -7,6 +7,8 @@
  * @Description:
  */
 import React, { Suspense } from "react"
+import { Spin } from "antd"
+import "./index.less"
 
 /**
  * @description 路由懒加载
@@ -23,19 +25,34 @@ import React, { Suspense } from "react"
  */
 const Loading = () => (
   <div className="full-screen-loading">
-    <Spin size="large" tip="资源加载中..." fullscreen />
+    <div className="loading-wrap">
+      <Spin size="large" tip="资源加载中..." />
+    </div>
   </div>
 )
 // Loading组件：用于展示加载中的动画和提示文字，通常在懒加载组件未加载完成时显示。
 
-const ErrorBoundary: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [hasError, setHasError] = React.useState(false)
-
-  if (hasError) {
-    return <div className="error-message">组件加载失败，请刷新重试</div>
+class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props)
+    this.state = { hasError: false }
   }
 
-  return children
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  componentDidCatch(error: any, info: any) {
+    // 可扩展：上报错误到日志系统
+    // console.error(error, info)
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <div className="error-message">组件加载失败，请刷新重试</div>
+    }
+    return this.props.children as React.ReactElement
+  }
 }
 // ErrorBoundary组件：错误边界组件，用于捕获子组件渲染过程中的错误，防止页面崩溃。当前实现只是一个占位，实际项目可扩展为完整的错误捕获逻辑。
 

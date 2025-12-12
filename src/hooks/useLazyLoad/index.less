@@ -1,4 +1,19 @@
 .full-screen-loading {
-  .size(100vw,100vh);
+  .size(100vw, 100vh);
+  .fixed;
   .center;
+  .bg-color(rgba(255, 255, 255, 0.92));
+  z-index: 9999;
+
+  .loading-wrap {
+    text-align: center;
+  }
+}
+
+.error-message {
+  .center;
+  .bg-color(#fff);
+  height: 100vh;
+  color: #ff4d4f;
+  font-size: 16px;
 }
