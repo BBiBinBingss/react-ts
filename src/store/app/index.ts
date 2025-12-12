@@ -2,7 +2,7 @@
  * @Author       : tangbo 852425209@qq.com
  * @Date         : 2023-05-09 14:13:06
  * @LastEditors: bbibinbings
- * @LastEditTime: 2025-05-19 15:44:23
+ * @LastEditTime: 2025-12-12 09:45:12
  * @FilePath: /react-ts/src/store/app/index.ts
  * @Description  :
  */
@@ -28,4 +28,5 @@ const appSlice = createSlice({
 })
 
 export const { setLocale } = appSlice.actions
+
 export default appSlice.reducer

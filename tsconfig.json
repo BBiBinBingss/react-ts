@@ -21,7 +21,8 @@
       "/#/*": ["types/*"]
     },
     "outDir": "./",
-    "noImplicitAny": false
+    "noImplicitAny": false,
+    "composite": true
   },
   "include": [
     "tests/**/*.ts",
@@ -36,7 +37,8 @@
     "mock/**/*.ts",
     "vite.config.ts",
     "./auto-imports.d.ts",
-    "config/**/*.ts"
+    "config/**/*.ts",
+    "config/**/*"
   ],
   "exclude": ["node_modules", "tests/server/**/*.ts", "dist", "**/*.js", "dist", "./.eslintrc-auto-import.json"],
   "references": [{ "path": "./tsconfig.node.json" }]

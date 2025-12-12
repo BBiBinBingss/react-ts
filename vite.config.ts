@@ -1,88 +1,74 @@
 /*
- * @Author       : tangbo 852425209@qq.com
- * @Date         : 2023-03-21 15:48:44
- * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-04-13 18:48:39
- * @FilePath     : \react-ts\vite.config.ts
- * @Description  :
+ * @Author: bbibinbings
+ * @Date: 2025-05-15 13:41:08
+ * @LastEditors: bbibinbings
+ * @LastEditTime: 2025-12-12 09:47:45
+ * @FilePath: /react-ts/vite.config.ts
+ * @Description: 
  */
-
 import { UserConfig, ConfigEnv } from "vite"
-import { createVitePlugins } from "./config/vite/plugins"
 import { resolve } from "path"
 import proxy from "./config/vite/proxy"
+import { createVitePlugins } from "./config/vite/plugins"
 import { VITE_DROP_CONSOLE, VITE_PORT } from "./config/constant"
 
 function pathResolve(dir: string) {
   return resolve(process.cwd(), ".", dir)
 }
 
-// https://vitejs.dev/config/
 export default ({ command, mode }: ConfigEnv): UserConfig => {
   const isBuild = command === "build"
+  
   return {
     resolve: {
-      alias: [
-        // /@/xxxx => src/xxxx
-        {
-          find: /\/@\//,
-          replacement: pathResolve("src") + "/"
-        },
-        // /#/xxxx => types/xxxx
-        {
-          find: /\/#\//,
-          replacement: pathResolve("types") + "/"
-        },
-        {
-          find: /\/cesium\//,
-          replacement: pathResolve("node_modules/cesium/Source") + "/"
-        }
-      ]
+      alias: {
+        "/@": pathResolve("src"),
+        "/#": pathResolve("types"),
+        "/cesium": pathResolve("node_modules/cesium/Source")
+      }
     },
-    // plugins
     plugins: createVitePlugins(isBuild, mode),
-    // 打包路径改为相对路由
     base: "./",
-    // css
     css: {
       preprocessorOptions: {
         less: {
           javascriptEnabled: true,
-          additionalData: `@import "./src/assets/styles/base.less";`
+          additionalData: `@import "${pathResolve("src/assets/styles/base.less")}";`
         }
       }
     },
-    // server
     server: {
-      hmr: { overlay: false }, // 禁用或配置 HMR 连接 设置 server.hmr.overlay 为 false 可以禁用服务器错误遮罩层
-      // 服务配置
-      port: VITE_PORT, // 类型： number 指定服务器端口;
-      open: false, // 类型： boolean | string在服务器启动时自动在浏览器中打开应用程序；
-      cors: false, // 类型： boolean | CorsOptions 为开发服务器配置 CORS。默认启用并允许任何源
-      host: "0.0.0.0", // IP配置，支持从IP启动
-      proxy: proxy
+      hmr: { overlay: false },
+      port: VITE_PORT,
+      open: false,
+      cors: false,
+      host: "0.0.0.0",
+      proxy
     },
-    // build
     build: {
       target: "es2015",
+      minify: "terser",
       terserOptions: {
         compress: {
           keep_infinity: true,
           drop_console: VITE_DROP_CONSOLE
+        },
+        format: {
+          comments: false
         }
       },
       rollupOptions: {
-        // 确保外部化处理那些你不想打包进库的依赖
-        external: []
-        // https://rollupjs.org/guide/en/#big-list-of-options
+        output: {
+          manualChunks: {
+            vendor: ["react", "react-dom"],
+            // 根据需要添加其他包
+          }
+        }
       },
-      watch: {
-        // https://rollupjs.org/guide/en/#watch-options
-      },
-      // Turning off brotliSize display can slightly reduce packaging time
       brotliSize: false,
       reportCompressedSize: false,
-      chunkSizeWarningLimit: 2000
+      chunkSizeWarningLimit: 2000,
+      sourcemap: mode === "debug" // 仅在调试模式生成 sourcemap
     }
   }
 }
