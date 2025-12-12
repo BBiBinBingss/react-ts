@@ -2,7 +2,7 @@
  * @Author: bbibinbings
  * @Date: 2025-05-15 14:03:18
  * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 11:20:00
+ * @LastEditTime: 2025-12-12 10:38:16
  * @FilePath: /react-ts/src/routes/index.tsx
  * @Description: 路由主入口，聚合所有路由配置并创建路由实例
  */
@@ -36,7 +36,7 @@ export const rootRouter: RouteObject[] = [
  * 
  * 功能：
  * 1. 使用 useRoutes Hook 将路由配置转换为 React 组件
- * 2. 使用 useMemo 缓存路由实例，避免不必要的重新创建
+ * 2. 使用 useMemo 缓存路由配置，避免不必要的重新创建
  * 3. 导出路由供应用使用
  * 
  * @returns 路由组件实例
@@ -49,12 +49,18 @@ export const rootRouter: RouteObject[] = [
  * }
  */
 const Router = () => {
-  // 使用 useMemo 缓存路由配置，优化性能
-  const routes = useMemo(
-    () => useRoutes(rootRouter as unknown as ReactRouterRouteObject[]),
+  // 使用 useMemo 缓存路由配置，避免不必要的重新创建
+  const routeConfig = useMemo(
+    () => rootRouter as unknown as ReactRouterRouteObject[],
     []
   )
+  
+  // 在顶层调用 useRoutes Hook
+  const routes = useRoutes(routeConfig)
+  
   return routes
 }
 
 export default Router
+
+
