@@ -1,0 +1,106 @@
+// 宽高
+.size(@width, @height) {
+  width: @width;
+  height: @height;
+}
+
+// 定位
+.relative() {
+  position: relative;
+}
+
+.absolute() {
+  position: absolute;
+}
+
+.fixed() {
+  position: fixed;
+}
+
+// Flex 基础
+.flex() {
+  display: flex;
+}
+
+.flex-column() {
+  .flex();
+  flex-direction: column;
+}
+
+.flex-between(@align: center) {
+  .flex();
+  align-items: @align;
+  justify-content: space-between;
+}
+
+// 字体
+.font(@size, @weight, @color) {
+  font-size: @size;
+  font-weight: @weight;
+  color: @color;
+}
+
+// 光标
+.cursor() {
+  cursor: pointer;
+}
+
+// 居中
+.center(@justify: center, @align: center) {
+  display: flex;
+  justify-content: @justify;
+  align-items: @align;
+}
+
+// 背景色
+.bg-color(@color) {
+  background-color: @color;
+}
+
+// 页面壳：全屏居中 + 背景
+.page-shell(@bgColor: #f5f7fa) {
+  .size(100vw, 100vh);
+  .center();
+  .bg-color(@bgColor);
+}
+
+// 卡片阴影
+.card-shadow(@radius: 12px, @shadow: 0 8px 24px rgba(0, 0, 0, 0.08)) {
+  border-radius: @radius;
+  box-shadow: @shadow;
+}
+
+// 文本
+.text-center() {
+  text-align: center;
+}
+
+.ellipsis() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp(@lines: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: @lines;
+}
+
+// 滚动条
+.scrollbar(@size: 6px, @thumb: rgba(0, 0, 0, 0.2), @track: transparent) {
+  &::-webkit-scrollbar {
+    width: @size;
+    height: @size;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: @thumb;
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: @track;
+  }
+}

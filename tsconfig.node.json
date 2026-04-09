@@ -2,8 +2,8 @@
   "compilerOptions": {
     "composite": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "allowSyntheticDefaultImports": true
   },
-  "include": ["src/utils/*", "vite.config.ts", "src/utils/request/status.ts", "src/utils/request/type.ts"]
+  "include": ["vite.config.ts", "config/**/*.ts"]
 }

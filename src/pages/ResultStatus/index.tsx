@@ -1,12 +1,3 @@
-/*
- * @Author: bbibinbings
- * @Date: 2025-12-12 14:57:12
- * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 15:57:38
- * @FilePath: /react-ts/src/pages/ResultStatus/index.tsx
- * @Description:
- */
-import React from "react"
 import { Result, Button } from "antd"
 import { useNavigate, useLocation } from "react-router-dom"
 import "./index.less"
@@ -29,7 +20,7 @@ const statusMap: Record<string, { status: "404" | "403" | "500"; title: string; 
   }
 }
 
-const ResultStatus: React.FC = () => {
+const ResultStatus = () => {
   const navigate = useNavigate()
   const location = useLocation()
   // 根据路由路径判断状态

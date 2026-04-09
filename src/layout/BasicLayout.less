@@ -1,0 +1,90 @@
+.basic-layout {
+  min-height: 100vh;
+  background: #f5f7fa;
+
+  &__sider {
+    border-right: 1px solid #f0f0f0;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+  }
+
+  &__brand {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-bottom: 1px solid #f0f0f0;
+
+    &-logo {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: #1677ff;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    &-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f1f1f;
+      letter-spacing: 0.2px;
+    }
+
+    &--collapsed {
+      justify-content: center;
+      padding: 0;
+    }
+  }
+
+  &__main {
+    min-width: 0;
+  }
+
+  &__header {
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__collapse-btn {
+    font-size: 16px;
+  }
+
+  &__title {
+    margin: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__username {
+    color: #595959;
+    font-size: 13px;
+  }
+
+  &__content {
+    min-height: calc(100vh - 56px - 32px);
+    overflow: auto;
+    border-radius: 12px;
+    background: #fff;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+}

@@ -1,38 +1,64 @@
-/*
- * @Author: bbibinbings
- * @Date: 2025-05-19 15:37:22
- * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 15:52:08
- * @FilePath: /react-ts/src/layout/BasicLayout.tsx
- * @Description: 基础布局组件，包含侧边栏、头部和内容区，适用于全局页面布局
- */
-import { Layout } from "antd"
-// 解构出Layout的子组件
+import React, { createElement, useState } from "react"
+import { Avatar, Button, Layout, Space, Typography } from "antd"
+import { MenuFoldOutlined, MenuUnfoldOutlined, UserOutlined } from "@ant-design/icons"
+import { useLocation } from "react-router-dom"
+import { rootRouter } from "/@/routes"
+import { findRouteByPath } from "/@/utils/route"
+import { setLocale, t, useAppLocale } from "/@/store"
+import MenuComponent from "./components/menu"
+import { COLLAPSED_SIDER_WIDTH, CONTENT_MARGIN, HEADER_HEIGHT, SIDER_WIDTH } from "./constants"
+import "./BasicLayout.less"
+
 const { Header, Sider, Content } = Layout
 
-// 菜单
-import MenuComponent from "./components/Menu"
-// 导入常量
-import { SIDER_WIDTH, CONTENT_MARGIN } from "./constants"
-
-/**
- * BasicLayout 组件
- * @param {React.ReactNode} children - 需要被布局包裹的页面内容
- * @returns {JSX.Element} 返回一个包含侧边栏、头部和内容区的布局
- */
 const BasicLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [collapsed, setCollapsed] = useState(false)
+  const location = useLocation()
+  const locale = useAppLocale()
+  const currentRoute = findRouteByPath(location.pathname, rootRouter)
+  const pageTitle = currentRoute.meta?.title || "工作台"
+  const isZhCN = locale === "zh_CN"
+
   return (
-    <Layout style={{ minHeight: "100vh" }}>
-      {/* 侧边栏 */}
-      <Sider width={SIDER_WIDTH} theme="light" style={{ background: "#fff" }}>
-        <MenuComponent />
+    <Layout className="basic-layout">
+      <Sider
+        className="basic-layout__sider"
+        width={SIDER_WIDTH}
+        collapsedWidth={COLLAPSED_SIDER_WIDTH}
+        collapsed={collapsed}
+        trigger={null}
+        theme="light"
+      >
+        <div className={`basic-layout__brand ${collapsed ? "basic-layout__brand--collapsed" : ""}`}>
+          <span className="basic-layout__brand-logo">R</span>
+          {!collapsed && <span className="basic-layout__brand-text">React Admin</span>}
+        </div>
+        <MenuComponent collapsed={collapsed} />
       </Sider>
-      {/* 主布局容器 */}
-      <Layout style={{ display: "flex", flexDirection: "column" }}>
-        {/* 头部导航 */}
-        <Header style={{ background: "#fff", padding: 0 }}>头部-测试</Header>
-        {/* 主内容区 */}
-        <Content style={{ margin: CONTENT_MARGIN, overflow: "auto", flex: 1 }}>{children}</Content>
+      <Layout className="basic-layout__main">
+        <Header className="basic-layout__header" style={{ height: HEADER_HEIGHT }}>
+          <div className="basic-layout__header-left">
+            <Button
+              type="text"
+              className="basic-layout__collapse-btn"
+              icon={createElement(collapsed ? MenuUnfoldOutlined : MenuFoldOutlined)}
+              onClick={() => setCollapsed(previous => !previous)}
+            />
+            <Typography.Title level={5} className="basic-layout__title">
+              {pageTitle}
+            </Typography.Title>
+          </div>
+          <Space size={12}>
+            <Button onClick={() => setLocale(isZhCN ? "en_US" : "zh_CN")}>{t(locale, "common.toggleLanguage")}</Button>
+            <Space size={8}>
+              <Avatar size="small" icon={createElement(UserOutlined)} />
+              {!collapsed && <span className="basic-layout__username">管理员</span>}
+            </Space>
+          </Space>
+        </Header>
+        <Content className="basic-layout__content" style={{ margin: CONTENT_MARGIN }}>
+          {children}
+        </Content>
       </Layout>
     </Layout>
   )

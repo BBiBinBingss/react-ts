@@ -6,23 +6,20 @@
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "allowJs": false,
     "skipLibCheck": true,
-    "esModuleInterop": false,
     "allowSyntheticDefaultImports": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
-    "moduleResolution": "Node",
+    "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "baseUrl": "./",
     "paths": {
-      "/@/*": ["src/*"],
-      "/#/*": ["types/*"]
+      "/@/*": ["./src/*"],
+      "/#/*": ["./types/*"]
     },
     "outDir": "./",
-    "noImplicitAny": false,
-    "composite": true
+    "noImplicitAny": false
   },
   "include": [
     "tests/**/*.ts",
@@ -35,10 +32,7 @@
     "build/**/*.ts",
     "build/**/*.d.ts",
     "mock/**/*.ts",
-    "vite.config.ts",
-    "./auto-imports.d.ts",
-    "config/**/*.ts",
-    "config/**/*"
+    "./auto-imports.d.ts"
   ],
   "exclude": ["node_modules", "tests/server/**/*.ts", "dist", "**/*.js", "dist", "./.eslintrc-auto-import.json"],
   "references": [{ "path": "./tsconfig.node.json" }]

@@ -1,25 +1,17 @@
-/*
- * @Author       : tangbo 852425209@qq.com
- * @Date         : 2023-03-21 17:48:44
- * @LastEditors  : tangbo 852425209@qq.com
- * @LastEditTime : 2023-03-21 17:50:27
- * @FilePath     : \react-ts\config\vite\plugins\plugintitle.ts
- * @Description  :
- */
-/**
- * @name createTitlePlugin
- * @description 获取页面title
- */
-
 import { loadEnv } from "vite"
 import { createHtmlPlugin } from "vite-plugin-html"
 
-//这个配置 为了在html中使用 环境变量
+/**
+ * 读取指定环境变量（用于注入 `index.html`）
+ */
 const getViteEnv = (mode: string, target: string) => {
   return loadEnv(mode, process.cwd())[target]
 }
 
-export const createTitlePlugin = (mode: string) => {
+/**
+ * 动态注入页面标题
+ */
+export const createTitlePlugin = (mode: string): ReturnType<typeof createHtmlPlugin> => {
   return createHtmlPlugin({
     inject: {
       data: {

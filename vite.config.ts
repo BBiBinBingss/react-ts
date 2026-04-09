@@ -1,24 +1,17 @@
-/*
- * @Author: bbibinbings
- * @Date: 2025-05-15 13:41:08
- * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 09:47:45
- * @FilePath: /react-ts/vite.config.ts
- * @Description: 
- */
-import { UserConfig, ConfigEnv } from "vite"
+import { ConfigEnv, UserConfig } from "vite"
 import { resolve } from "path"
 import proxy from "./config/vite/proxy"
 import { createVitePlugins } from "./config/vite/plugins"
-import { VITE_DROP_CONSOLE, VITE_PORT } from "./config/constant"
+import { VITE_PORT } from "./config/constant"
 
-function pathResolve(dir: string) {
-  return resolve(process.cwd(), ".", dir)
-}
+const pathResolve = (dir: string) => resolve(process.cwd(), ".", dir)
 
+/**
+ * Vite 主配置
+ */
 export default ({ command, mode }: ConfigEnv): UserConfig => {
   const isBuild = command === "build"
-  
+
   return {
     resolve: {
       alias: {
@@ -47,28 +40,15 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
     },
     build: {
       target: "es2015",
-      minify: "terser",
-      terserOptions: {
-        compress: {
-          keep_infinity: true,
-          drop_console: VITE_DROP_CONSOLE
-        },
-        format: {
-          comments: false
-        }
-      },
+      minify: "esbuild",
       rollupOptions: {
         output: {
           manualChunks: {
-            vendor: ["react", "react-dom"],
-            // 根据需要添加其他包
+            vendor: ["react", "react-dom"]
           }
         }
       },
-      brotliSize: false,
-      reportCompressedSize: false,
-      chunkSizeWarningLimit: 2000,
-      sourcemap: mode === "debug" // 仅在调试模式生成 sourcemap
+      sourcemap: mode === "debug"
     }
   }
 }

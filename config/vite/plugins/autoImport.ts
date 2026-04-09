@@ -1,22 +1,12 @@
-/*
- * @Author: bbibinbings
- * @Date: 2025-05-15 13:41:08
- * @LastEditors: bbibinbings
- * @LastEditTime: 2025-05-19 15:36:45
- * @FilePath: /react-ts/config/vite/plugins/autoImport.ts
- * @Description:
- */
 import AutoImport from "unplugin-auto-import/vite"
-import AntdResolver from "unplugin-auto-import-antd"
 
+/**
+ * 自动导入常用依赖（React、React Router）
+ */
 export const AutoImportDeps = () => {
   return AutoImport({
     dts: "types/auto-imports.d.ts",
     imports: ["react", "react-router-dom"],
-    include: [
-      /\.[tj]sx?$/, // .ts, .tsx, .js, .jsx
-      /\.[tj]md?$/ // .md
-    ],
-    resolvers: [AntdResolver()]
+    include: [/\.[tj]sx?$/, /\.[tj]md?$/]
   })
 }

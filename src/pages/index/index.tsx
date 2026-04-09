@@ -1,29 +1,26 @@
-/*
- * @Author       : tangbo 852425209@qq.com
- * @Date         : 2023-04-13 10:31:58
- * @LastEditors: bbibinbings
- * @LastEditTime: 2025-12-12 10:56:15
- * @FilePath: /react-ts/src/pages/index/index.tsx
- * @Description  :
- */
-import { Button } from "antd"
+import type { FC } from "react"
+import { Button, Space, Typography } from "antd"
 import { useNavigate } from "react-router-dom"
+import { setLocale, t, useAppLocale } from "/@/store"
+import type { IndexPageProps } from "./type"
 import "./index.less"
 
-const index: React.FC = () => {
+const IndexPage: FC<IndexPageProps> = () => {
   const navigate = useNavigate()
-
-  const getTo = () => {
-    navigate("/login")
-  }
+  const locale = useAppLocale()
+  const isZhCN = locale === "zh_CN"
 
   return (
-    <div className="App">
-      <Button type="primary" onClick={getTo}>
-        跳转
-      </Button>
+    <div className="index-page">
+      <Typography.Title level={3}>{t(locale, "index.title")}</Typography.Title>
+      <Space>
+        <Button onClick={() => setLocale(isZhCN ? "en_US" : "zh_CN")}>{t(locale, "common.toggleLanguage")}</Button>
+        <Button type="primary" onClick={() => navigate("/login")}>
+          {t(locale, "index.goLogin")}
+        </Button>
+      </Space>
     </div>
   )
 }
 
-export default index
+export default IndexPage

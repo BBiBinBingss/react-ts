@@ -8,6 +8,7 @@ export const ANALYSIS = true
 export const MARKDOWN = true
 
 // 代码压缩
+// 仅在生产构建时生效（开发模式与 build:dev 不压缩）
 export const COMPRESSION = true
 
 // 删除 console
